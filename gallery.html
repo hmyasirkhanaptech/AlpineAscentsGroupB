@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Explore mountaineering history, climbing styles, techniques, expeditions and mountain safety with Alpine Ascents."
+    name="description" />
+  <title>Alpine Ascents | Gallery</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    main section[id] {
+      scroll-margin-top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      main section[id] {
+        scroll-margin-top: 82px;
+      }
+    }
+
+    .safety-card {
+      height: 100%;
+    }
+
+    .safety-card p {
+      line-height: 1.75;
+    }
+  </style>
+  <style>
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px 3px;
+      background: var(--forest);
+      color: var(--lime);
+      padding: 5px
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .brand {
+      gap: 10px
+    }
+
+    .site-header .navbar {
+      gap: 10px
+    }
+
+    .navbar-nav {
+      gap: 4px
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 11px !important
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #73952e
+    }
+
+    .nav-plan {
+      background: var(--lime) !important;
+      color: var(--forest) !important;
+      border-radius: 30px;
+      padding-inline: 14px !important;
+      font-weight: 800 !important
+    }
+
+    .adventure-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gallery-item img {
+      cursor: zoom-in
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(7, 16, 13, .92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw
+    }
+
+    .gallery-lightbox.active {
+      display: flex
+    }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      background: #e8efdd;
+      color: #153e2b;
+      cursor: pointer
+    }
+
+    .gallery-lightbox figcaption {
+      color: white;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .gallery-item span {
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+  <div class="topline">ALPINE ASCENTS · MOUNTAIN ADVENTURES AROUND THE WORLD</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-xl container">
+      <a aria-label="Alpine Ascents home" class="brand" href="index.html"><span aria-hidden="true"
+          class="brand-mark"><svg aria-label="Mountain logo" role="img" viewbox="0 0 48 48">
+            <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+              stroke-width="3.2"></path>
+            <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb" stroke="none"></path>
+            <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+          </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+      <div class="visitor-box"><span aria-hidden="true" class="visitor-logo">▲</span><span
+          class="visitor-dot"></span><span>VISITS</span><strong id="visitorCount">1</strong></div>
+      <button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse"
+        type="button"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a class="nav-link"
+            href="history.html">History</a><a class="nav-link" href="styles.html">Climbing Styles</a><a class="nav-link"
+            href="skills.html">Skills</a><a class="nav-link" href="safety.html">Safety</a><a class="nav-link"
+            href="expeditions.html">Expeditions</a><a aria-current="page" class="nav-link"
+            href="gallery.html">Gallery</a><a class="nav-link nav-plan" href="planner.html">Plan an Adventure</a></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MOMENTS ABOVE THE ORDINARY</p>
+            <h2>Mountain <em>gallery.</em></h2>
+          </div>
+          <p>A visual look at the landscapes, routes, and environments that inspire mountaineers.</p>
+        </div>
+        <div class="gallery-grid expanded-gallery">
+          <a class="gallery-item gallery-large" href="#gallery"><img alt="Snow-covered mountain peaks"
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" /><span>High
+              mountain landscapes ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Mountain under a starry sky"
+              src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Mountain
+              nights ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Mountain wilderness"
+              src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Wild
+              places ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Mountain range at sunrise"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Alpine
+              sunrise ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Hiker on a mountain trail"
+              src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Trail
+              journeys ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Mountain lake and peaks"
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Remote
+              lakes ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Wild outdoor landscape"
+              src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Open
+              horizons ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Mountain valley and lake"
+              src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=700&amp;q=85" /><span>Valley
+              views ↗</span></a>
+          <a class="gallery-item" href="#gallery"><img alt="Mountain lake reflecting the surrounding peaks"
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Still
+              mountain waters</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Sunlight falling across a green mountain valley" loading="lazy"
+              src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Valley
+              in morning light</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Sunlight through a forest on a mountain trail" loading="lazy"
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Forest
+              trail</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Sunrise over a distant mountain landscape" loading="lazy"
+              src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>First
+              light</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Waterfall flowing through a natural mountain landscape" loading="lazy"
+              src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Water
+              in the highlands</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Wide open mountain landscape beneath a dramatic sky" loading="lazy"
+              src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Open
+              mountain country</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Tall trees in a quiet mountain forest" loading="lazy"
+              src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Mountain
+              woodland</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Mountain ridge and scenic outdoor landscape" loading="lazy"
+              src="https://images.unsplash.com/photo-1500534314209-a25df4b7b8e5?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Ridge
+              country</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Wild mountain landscape and natural habitat" loading="lazy"
+              src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Wild
+              mountain habitat</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Snowy mountain peaks under a clear sky" loading="lazy"
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Snow-covered
+              summits</span></a><a class="gallery-item" href="#gallery"><img
+              alt="Mountain lake and distant alpine peaks" loading="lazy"
+              src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Alpine
+              lake</span></a><a class="gallery-item" href="#gallery"><img alt="Sunlit mountain range at dawn"
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&amp;fit=crop&amp;w=850&amp;q=85" /><span>Alpine
+              dawn</span></a>
+        </div>
+        <section class="gallery-video-section" aria-labelledby="galleryVideosTitle">
+          <div class="video-section-heading">
+            <div>
+              <p class="eyebrow">WATCH & LEARN</p>
+              <h2 id="galleryVideosTitle">Mountain <em>videos.</em></h2>
+            </div>
+            <p>Watch the three mountain films and climbing tutorials directly here. Use the video controls to play,
+              pause, adjust volume, or switch to full screen.</p>
+          </div>
+          <div class="video-gallery-grid">
+            <article class="video-card">
+              <div class="video-frame"><video controls preload="metadata" playsinline>
+                  <source src="videos/nanga-parbat-expedition-disaster.mp4" type="video/mp4" />Your browser does not
+                  support HTML5 video.
+                </video></div>
+              <div class="video-card-copy"><span>01 / EXPEDITION HISTORY</span>
+                <h3>Nanga Parbat 1934 Expedition Disaster</h3>
+                <p>A historical film exploring the Nanga Parbat expedition and its tragic events.</p>
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-frame"><video controls preload="metadata" playsinline>
+                  <source src="videos/climbing-techniques-beginner-to-advanced.mp4" type="video/mp4" />Your browser does
+                  not support HTML5 video.
+                </video></div>
+              <div class="video-card-copy"><span>02 / CLIMBING SKILLS</span>
+                <h3>10 Climbing Techniques: Beginner to Advanced</h3>
+                <p>Learn climbing techniques through a practical progression from beginner to advanced skills.</p>
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-frame"><video controls preload="metadata" playsinline>
+                  <source src="videos/the-alps-4k.mp4" type="video/mp4" />Your browser does not support HTML5 video.
+                </video></div>
+              <div class="video-card-copy"><span>03 / ALPINE LANDSCAPES</span>
+                <h3>The Alps 4K</h3>
+                <p>Enjoy scenic aerial and travel footage of the Alpine mountain landscapes.</p>
+              </div>
+            </article>
+          </div>
+          <p class="video-note">These are local MP4 files included in the website folder. Keep the
+            <strong>videos</strong> folder beside gallery.html when moving or hosting the website.</p>
+        </section>
+      </div>
+    </section>
+    <section class="gallery-notes-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BEYOND THE PHOTOGRAPH</p>
+            <h2>Every landscape has a <em>story.</em></h2>
+          </div>
+          <p>Mountain photography captures only one moment. Behind every view are changing conditions, local
+            communities, careful travel, and respect for the environment.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">LANDSCAPE</span>
+            <h3>Read the terrain</h3>
+            <p>Notice ridgelines, valleys, glaciers, lakes, and changing vegetation. A beautiful scene can also reveal
+              clues about exposure, weather, and the character of a route.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">CULTURE</span>
+            <h3>Respect the people</h3>
+            <p>Mountain regions are home to communities with their own traditions and priorities. Ask permission before
+              photographing people and follow local guidance at cultural or religious sites.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">CONSERVATION</span>
+            <h3>Leave a light footprint</h3>
+            <p>Stay on durable surfaces, avoid disturbing wildlife, carry out waste, and follow local rules. Do not
+              damage fragile environments to create a photograph.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-main row gy-4">
+        <div class="col-lg-5"><a class="brand footer-brand" href="index.html"><span aria-hidden="true"
+              class="brand-mark"><svg viewbox="0 0 48 48">
+                <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+                  stroke-width="3.2"></path>
+                <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb"></path>
+                <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+              </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+          <p>Unparalleled mountain adventures through preparation, experience, and respect for the mountains.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Discover</h4><a href="skills.html">Learn</a><a href="skills.html">Climbing styles</a><a
+            href="skills.html">Skills</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4><a href="safety.html">Mountain safety</a><a href="safety.html">Expeditions</a><a
+            href="gallery.html">Gallery</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <p>Have a question about mountaineering or planning an adventure?</p>
+          <p class="footer-email-row"><strong>Email:</strong> <a class="footer-email"
+              href="mailto:ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com">ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com</a></p><a class="footer-cta"
+            href="planner.html">Plan your trip ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Alpine Ascents · Educational website project</span><span>Explore
+          responsibly · Leave No Trace</span></div>
+    </div>
+  </footer>
+  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+  <div aria-live="polite" class="ticker">
+    <div aria-label="Live information ticker" class="ticker-track">
+      <div class="ticker-content">
+        <span>▲ ALPINE ASCENTS</span><a href="skills.html">MOUNTAINEERING HISTORY</a><a href="skills.html">CLIMBING
+          STYLES</a><a href="skills.html">TECHNIQUES</a><a href="safety.html">MOUNTAIN SAFETY</a><a
+          href="safety.html">EXPEDITIONS</a><a href="gallery.html">GALLERY</a><a href="planner.html">TRIP PLANNER</a>
+        <span aria-hidden="true">▲ ALPINE ASCENTS</span><a aria-hidden="true" href="skills.html">MOUNTAINEERING
+          HISTORY</a><a aria-hidden="true" href="skills.html">CLIMBING STYLES</a><a aria-hidden="true"
+          href="skills.html">TECHNIQUES</a><a aria-hidden="true" href="safety.html">MOUNTAIN SAFETY</a><a
+          aria-hidden="true" href="safety.html">EXPEDITIONS</a><a aria-hidden="true" href="gallery.html">GALLERY</a><a
+          aria-hidden="true" href="planner.html">TRIP PLANNER</a>
+      </div>
+    </div>
+  </div>
+  <div aria-labelledby="cardDetailTitle" aria-modal="true" class="card-detail-modal" id="cardDetailModal" role="dialog">
+    <div class="card-detail-panel"><button aria-label="Back to page" class="card-detail-close" id="cardDetailClose"
+        type="button">← Back</button>
+      <p class="eyebrow">ALPINE ASCENTS FIELD GUIDE</p>
+      <h2 id="cardDetailTitle"></h2>
+      <div id="cardDetailText" class="card-detail-content"></div>
+    </div>
+  </div>
+  <div aria-label="Gallery image preview" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+    <button aria-label="Close image" id="galleryClose" type="button">×</button><button aria-label="Previous image"
+      class="gallery-prev" id="galleryPrev" type="button">‹</button>
+    <figure><img alt="" id="lightboxImage" src="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure><button aria-label="Next image" class="gallery-next" id="galleryNext" type="button">›</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

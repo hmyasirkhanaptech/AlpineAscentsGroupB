@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Explore mountaineering history, climbing styles, techniques, expeditions and mountain safety with Alpine Ascents."
+    name="description" />
+  <title>Alpine Ascents | History</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    main section[id] {
+      scroll-margin-top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      main section[id] {
+        scroll-margin-top: 82px;
+      }
+    }
+
+    .safety-card {
+      height: 100%;
+    }
+
+    .safety-card p {
+      line-height: 1.75;
+    }
+  </style>
+  <style>
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px 3px;
+      background: var(--forest);
+      color: var(--lime);
+      padding: 5px
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .brand {
+      gap: 10px
+    }
+
+    .site-header .navbar {
+      gap: 10px
+    }
+
+    .navbar-nav {
+      gap: 4px
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 11px !important
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #73952e
+    }
+
+    .nav-plan {
+      background: var(--lime) !important;
+      color: var(--forest) !important;
+      border-radius: 30px;
+      padding-inline: 14px !important;
+      font-weight: 800 !important
+    }
+
+    .adventure-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gallery-item img {
+      cursor: zoom-in
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(7, 16, 13, .92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw
+    }
+
+    .gallery-lightbox.active {
+      display: flex
+    }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      background: #e8efdd;
+      color: #153e2b;
+      cursor: pointer
+    }
+
+    .gallery-lightbox figcaption {
+      color: white;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .gallery-item span {
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+  <div class="topline">ALPINE ASCENTS · MOUNTAIN ADVENTURES AROUND THE WORLD</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-xl container">
+      <a aria-label="Alpine Ascents home" class="brand" href="index.html"><span aria-hidden="true"
+          class="brand-mark"><svg aria-label="Mountain logo" role="img" viewbox="0 0 48 48">
+            <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+              stroke-width="3.2"></path>
+            <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb" stroke="none"></path>
+            <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+          </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+      <div class="visitor-box"><span aria-hidden="true" class="visitor-logo">▲</span><span
+          class="visitor-dot"></span><span>VISITS</span><strong id="visitorCount">1</strong></div>
+      <button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse"
+        type="button"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a aria-current="page"
+            class="nav-link" href="history.html">History</a><a class="nav-link" href="styles.html">Climbing Styles</a><a
+            class="nav-link" href="skills.html">Skills</a><a class="nav-link" href="safety.html">Safety</a><a
+            class="nav-link" href="expeditions.html">Expeditions</a><a class="nav-link"
+            href="gallery.html">Gallery</a><a class="nav-link nav-plan" href="planner.html">Plan an Adventure</a></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="content-section" id="history">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE STORY OF CLIMBING</p>
+            <h2>A brief history of <em>mountaineering.</em></h2>
+          </div>
+          <p>From early mountain exploration to modern expeditions, mountaineering has continually evolved through
+            curiosity, courage, and skill.</p>
+        </div>
+        <div class="history-grid">
+          <div class="history-photo"></div>
+          <div class="timeline">
+            <article><span>1786</span>
+              <div>
+                <h3>A new era begins</h3>
+                <p>The first recorded ascent of Mont Blanc helped inspire the development of recreational alpinism in
+                  the European Alps.</p>
+              </div>
+            </article>
+            <article><span>19TH CENTURY</span>
+              <div>
+                <h3>The golden age of alpinism</h3>
+                <p>Climbers explored and completed many major peaks in the Alps, developing new approaches to mountain
+                  travel.</p>
+              </div>
+            </article>
+            <article><span>1953</span>
+              <div>
+                <h3>Everest summit</h3>
+                <p>Edmund Hillary and Tenzing Norgay reached the summit of Mount Everest, a landmark in high-altitude
+                  climbing history.</p>
+              </div>
+            </article>
+            <article><span>TODAY</span>
+              <div>
+                <h3>Modern mountaineering</h3>
+                <p>Advances in equipment, forecasting, communication, and training continue to shape climbing around the
+                  world.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="deep-dive-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HOW THE SPORT EVOLVED</p>
+            <h2>From exploration to <em>modern alpinism.</em></h2>
+          </div>
+          <p>Mountaineering has developed through exploration, local knowledge, technical innovation, and changing ideas
+            about responsible travel.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">BEFORE MODERN ALPINISM</span>
+            <h3>Mountains as home, route, and livelihood</h3>
+            <p>Long before mountaineering became a recreational pursuit, mountain communities crossed high passes,
+              tended animals, traded goods, and developed deep knowledge of local terrain. Their knowledge remains
+              essential to understanding mountain regions.</p>
+            <ul>
+              <li>Traditional routes connected valleys and communities.</li>
+              <li>Local guides understood seasonal weather and terrain.</li>
+              <li>Mountain environments shaped culture, food, and architecture.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">18TH–19TH CENTURIES</span>
+            <h3>The rise of scientific exploration</h3>
+            <p>European scientific interest in glaciers, geology, and altitude grew alongside recreational climbing.
+              Early ascents helped establish mountaineering clubs, guide services, and a culture of recording routes and
+              conditions.</p>
+            <ul>
+              <li>Mont Blanc's 1786 ascent became a landmark in Alpine climbing history.</li>
+              <li>Clubs helped share route knowledge and organize expeditions.</li>
+              <li>Maps and written accounts made remote areas better understood.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">20TH CENTURY</span>
+            <h3>High-altitude milestones</h3>
+            <p>Improved logistics, equipment, weather knowledge, and international teams expanded the scale of
+              expeditions. The first confirmed ascent of Everest in 1953 became one of the best-known milestones in the
+              history of climbing.</p>
+            <ul>
+              <li>Expedition planning became increasingly systematic.</li>
+              <li>Teamwork and support roles gained wider recognition.</li>
+              <li>Climbers explored new routes and styles on major peaks.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">TODAY</span>
+            <h3>Technology and responsibility</h3>
+            <p>Modern climbers can access detailed forecasts, satellite communication, improved materials, and extensive
+              route information. Technology helps, but it cannot remove uncertainty or replace sound judgment.</p>
+            <ul>
+              <li>Forecasts and mapping support better decisions.</li>
+              <li>Leave No Trace principles encourage low-impact travel.</li>
+              <li>Local expertise and conservative choices remain vital.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="timeline-section">
+      <div class="container">
+        <p class="eyebrow">A SHORT TIMELINE</p>
+        <h2>Key moments in <em>mountaineering.</em></h2>
+        <div class="timeline-list">
+          <div><b>1786</b><span><strong>Mont Blanc ascent</strong> — a landmark often associated with the beginning of
+              modern recreational alpinism.</span></div>
+          <div><b>1857</b><span><strong>Alpine Club founded</strong> — one of the earliest mountaineering clubs helped
+              formalize the sport and its literature.</span></div>
+          <div><b>1953</b><span><strong>Everest summit</strong> — Edmund Hillary and Tenzing Norgay reached the summit
+              during the ninth British expedition.</span></div>
+          <div><b>Modern era</b><span><strong>More ways to climb</strong> — sport, traditional, alpine, ice, and
+              expedition climbing continue to evolve.</span></div>
+        </div><a class="btn btn-lime section-cta" href="styles.html">Compare climbing styles →</a>
+      </div>
+    </section>
+    <section class="deep-dive-section extra-reading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MORE TO EXPLORE</p>
+            <h2>How mountaineering <em>continues to change.</em></h2>
+          </div>
+          <p>The story of climbing is also a story of changing values: from exploration and achievement to access,
+            inclusion, environmental responsibility, and shared knowledge.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">THE ROLE OF LOCAL COMMUNITIES</span>
+            <h3>Knowledge that guides the journey</h3>
+            <p>Mountain communities have long provided route knowledge, transport, food, shelter, and guidance. Their
+              experience is not simply expedition support: it is a living understanding of the landscape, weather
+              patterns, and local culture. Responsible visitors listen to local advice, pay fairly for services, and
+              recognize the contributions of local teams.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">EQUIPMENT &amp; COMMUNICATION</span>
+            <h3>Tools have changed the experience</h3>
+            <p>Modern fabrics, lightweight equipment, digital mapping, satellite communication, and improved forecasts
+              have changed how expeditions prepare. These tools can improve planning, but batteries fail, signals
+              disappear, and forecasts remain uncertain. Good judgment is still essential.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">CLIMBING CULTURE</span>
+            <h3>Many ways to define success</h3>
+            <p>Some climbers value a first ascent, others a carefully chosen route, a personal milestone, or time spent
+              outdoors with a team. Modern climbing includes many abilities and backgrounds. Respectful climbing culture
+              values preparation, honesty, and care for partners.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">THE FUTURE</span>
+            <h3>Protecting mountain environments</h3>
+            <p>Glaciers, snow cover, water sources, and mountain ecosystems are affected by a changing climate. Visitors
+              can reduce pressure by following access rules, minimizing waste, choosing responsible operators, and
+              supporting conservation work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-main row gy-4">
+        <div class="col-lg-5"><a class="brand footer-brand" href="index.html"><span aria-hidden="true"
+              class="brand-mark"><svg viewbox="0 0 48 48">
+                <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+                  stroke-width="3.2"></path>
+                <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb"></path>
+                <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+              </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+          <p>Unparalleled mountain adventures through preparation, experience, and respect for the mountains.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Discover</h4><a href="skills.html">Learn</a><a href="skills.html">Climbing styles</a><a
+            href="skills.html">Skills</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4><a href="safety.html">Mountain safety</a><a href="safety.html">Expeditions</a><a
+            href="gallery.html">Gallery</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <p>Have a question about mountaineering or planning an adventure?</p>
+          <p class="footer-email-row"><strong>Email:</strong> <a class="footer-email"
+              href="mailto:ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com">ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com</a></p><a class="footer-cta"
+            href="planner.html">Plan your trip ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Alpine Ascents · Educational website project</span><span>Explore
+          responsibly · Leave No Trace</span></div>
+    </div>
+  </footer>
+  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+  <div aria-live="polite" class="ticker">
+    <div aria-label="Live information ticker" class="ticker-track">
+      <div class="ticker-content">
+        <span>▲ ALPINE ASCENTS</span><a href="skills.html">MOUNTAINEERING HISTORY</a><a href="skills.html">CLIMBING
+          STYLES</a><a href="skills.html">TECHNIQUES</a><a href="safety.html">MOUNTAIN SAFETY</a><a
+          href="safety.html">EXPEDITIONS</a><a href="gallery.html">GALLERY</a><a href="planner.html">TRIP PLANNER</a>
+        <span aria-hidden="true">▲ ALPINE ASCENTS</span><a aria-hidden="true" href="skills.html">MOUNTAINEERING
+          HISTORY</a><a aria-hidden="true" href="skills.html">CLIMBING STYLES</a><a aria-hidden="true"
+          href="skills.html">TECHNIQUES</a><a aria-hidden="true" href="safety.html">MOUNTAIN SAFETY</a><a
+          aria-hidden="true" href="safety.html">EXPEDITIONS</a><a aria-hidden="true" href="gallery.html">GALLERY</a><a
+          aria-hidden="true" href="planner.html">TRIP PLANNER</a>
+      </div>
+    </div>
+  </div>
+  <div aria-labelledby="cardDetailTitle" aria-modal="true" class="card-detail-modal" id="cardDetailModal" role="dialog">
+    <div class="card-detail-panel"><button aria-label="Back to page" class="card-detail-close" id="cardDetailClose"
+        type="button">← Back</button>
+      <p class="eyebrow">ALPINE ASCENTS FIELD GUIDE</p>
+      <h2 id="cardDetailTitle"></h2>
+      <div id="cardDetailText" class="card-detail-content"></div>
+    </div>
+  </div>
+  <div aria-label="Gallery image preview" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+    <button aria-label="Close image" id="galleryClose" type="button">×</button><button aria-label="Previous image"
+      class="gallery-prev" id="galleryPrev" type="button">‹</button>
+    <figure><img alt="" id="lightboxImage" src="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure><button aria-label="Next image" class="gallery-next" id="galleryNext" type="button">›</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

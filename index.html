@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Explore mountaineering history, climbing styles, techniques, expeditions and mountain safety with Alpine Ascents."
+    name="description" />
+  <title>Alpine Ascents | Home</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    main section[id] {
+      scroll-margin-top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      main section[id] {
+        scroll-margin-top: 82px;
+      }
+    }
+
+    .safety-card {
+      height: 100%;
+    }
+
+    .safety-card p {
+      line-height: 1.75;
+    }
+  </style>
+  <style>
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px 3px;
+      background: var(--forest);
+      color: var(--lime);
+      padding: 5px
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .brand {
+      gap: 10px
+    }
+
+    .site-header .navbar {
+      gap: 10px
+    }
+
+    .navbar-nav {
+      gap: 4px
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 11px !important
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #73952e
+    }
+
+    .nav-plan {
+      background: var(--lime) !important;
+      color: var(--forest) !important;
+      border-radius: 30px;
+      padding-inline: 14px !important;
+      font-weight: 800 !important
+    }
+
+    .adventure-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gallery-item img {
+      cursor: zoom-in
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(7, 16, 13, .92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw
+    }
+
+    .gallery-lightbox.active {
+      display: flex
+    }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      background: #e8efdd;
+      color: #153e2b;
+      cursor: pointer
+    }
+
+    .gallery-lightbox figcaption {
+      color: white;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .gallery-item span {
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+  <div class="topline">ALPINE ASCENTS · MOUNTAIN ADVENTURES AROUND THE WORLD</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-xl container">
+      <a aria-label="Alpine Ascents home" class="brand" href="index.html"><span aria-hidden="true"
+          class="brand-mark"><svg aria-label="Mountain logo" role="img" viewbox="0 0 48 48">
+            <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+              stroke-width="3.2"></path>
+            <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb" stroke="none"></path>
+            <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+          </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+      <div class="visitor-box"><span aria-hidden="true" class="visitor-logo">▲</span><span
+          class="visitor-dot"></span><span>VISITS</span><strong id="visitorCount">1</strong></div>
+      <button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse"
+        type="button"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto"><a aria-current="page" class="nav-link" href="index.html">Home</a><a
+            class="nav-link" href="history.html">History</a><a class="nav-link" href="styles.html">Climbing Styles</a><a
+            class="nav-link" href="skills.html">Skills</a><a class="nav-link" href="safety.html">Safety</a><a
+            class="nav-link" href="expeditions.html">Expeditions</a><a class="nav-link"
+            href="gallery.html">Gallery</a><a class="nav-link nav-plan" href="planner.html">Plan an Adventure</a></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <p class="eyebrow light">FIELD EDITION · 2026GO BEYOND THE ORDINARY</p>
+        <h1>Find your place<br />in the <em>mountains.</em></h1>
+        <p class="hero-copy">Discover the world of mountaineering — from climbing history and essential techniques to
+          remarkable expeditions and the people who make them possible.</p>
+        <div class="hero-actions"><a class="btn btn-lime" href="history.html">Explore the mountains <span>→</span></a><a
+            class="hero-secondary adventure-cta" href="planner.html">Plan an Adventure ↗</a></div>
+      </div>
+      <div class="hero-note"><span>01 / MOUNTAINEERING</span><span class="note-line"></span><span>CHALLENGE · RESPECT ·
+          EXPLORE</span></div>
+    </section>
+    <section class="intro-section" id="about">
+      <div class="container">
+        <div class="row align-items-end gy-4">
+          <div class="col-lg-7">
+            <p class="eyebrow">ABOUT ALPINE ASCENTS</p>
+            <h2>Unparalleled mountain<br /><em>adventures.</em></h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="intro-copy">Alpine Ascents is a leader in the mountaineering and climbing industry. Our mission is
+              to help climbers at every level pursue personal aspirations through quality, challenging, safe, and
+              rewarding expeditions.</p>
+          </div>
+        </div>
+        <div class="feature-strip row g-0">
+          <div class="col-md-4 feature"><b>01</b>
+            <div><strong>Expert guidance</strong><span>Learn from experienced mountain leaders and climbing
+                professionals.</span></div>
+          </div>
+          <div class="col-md-4 feature"><b>02</b>
+            <div><strong>Responsible adventure</strong><span>Respect mountain environments, local communities, and
+                fellow climbers.</span></div>
+          </div>
+          <div class="col-md-4 feature"><b>03</b>
+            <div><strong>Personal achievement</strong><span>Build skills, confidence, and memories through meaningful
+                challenges.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="latest-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEEP LEARNING</p>
+            <h2>Latest developments &amp; <em>resources.</em></h2>
+          </div>
+          <p>Stay informed through trusted mountaineering organizations, safety resources, and climbing publications.
+          </p>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4"><a class="resource-card" href="safety.html"><span>01 / STANDARDS</span>
+              <h3>Climbing skills &amp; knowledge</h3>
+              <p>Explore our own guide to climbing skills, safety, and equipment basics.</p><b>Explore techniques ↗</b>
+            </a></div>
+          <div class="col-md-4"><a class="resource-card" href="safety.html"><span>02 / COMMUNITY</span>
+              <h3>Mountain safety guide</h3>
+              <p>Learn about preparation, risk awareness, and responsible climbing.</p><b>Explore safety ↗</b>
+            </a></div>
+          <div class="col-md-4"><a class="resource-card" href="planner.html"><span>03 / GUIDANCE</span>
+              <h3>Expedition preparation</h3>
+              <p>Understand expedition planning, teamwork, and trip preparation.</p><b>Explore expeditions ↗</b>
+            </a></div>
+        </div>
+      </div>
+    </section>
+    <section class="records-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MOUNTAIN MILESTONES</p>
+            <h2>Remarkable world <em>records.</em></h2>
+          </div>
+          <p>Some widely known milestones in mountaineering history. Records and claims can change; verify current
+            details with authoritative sources.</p>
+        </div>
+        <div class="record-grid">
+          <div class="record"><strong>8,848.86 m</strong><span>Mount Everest · widely recognized elevation</span></div>
+          <div class="record"><strong>14 × 8,000 m</strong><span>World's fourteen highest mountains</span></div>
+          <div class="record"><strong>1953</strong><span>First confirmed Everest summit by Hillary &amp; Norgay</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="deep-dive-section extra-reading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE ALPINE ASCENTS APPROACH</p>
+            <h2>Learn the mountain mindset <em>before the journey.</em></h2>
+          </div>
+          <p>Mountaineering combines curiosity with responsibility. Understanding the place, preparing with care, and
+            respecting the team are as important as the destination itself.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">KNOW THE PLACE</span>
+            <h3>Research beyond the photograph</h3>
+            <p>Look into local geography, seasonal weather, access rules, culture, and environmental conditions. A
+              destination guide or social post is only a starting point; current local information is essential.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">KNOW THE TEAM</span>
+            <h3>Make the plan together</h3>
+            <p>Talk about everyone's experience, expectations, and concerns. Choose an objective that fits the group and
+              make sure everyone understands the schedule, communication plan, and alternatives.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">KNOW THE LIMITS</span>
+            <h3>Stay flexible</h3>
+            <p>Weather, access, health, and timing can change. Build extra time into plans and be prepared to adjust.
+              Reaching a summit is never more important than the wellbeing of the people involved.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">CARE FOR THE MOUNTAIN</span>
+            <h3>Leave a positive footprint</h3>
+            <p>Follow local rules, minimize waste, respect wildlife and cultural places, and support responsible local
+              services. Take photographs and memories without damaging the places that made them possible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-main row gy-4">
+        <div class="col-lg-5"><a class="brand footer-brand" href="index.html"><span aria-hidden="true"
+              class="brand-mark"><svg viewbox="0 0 48 48">
+                <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+                  stroke-width="3.2"></path>
+                <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb"></path>
+                <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+              </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+          <p>Unparalleled mountain adventures through preparation, experience, and respect for the mountains.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Discover</h4><a href="skills.html">Learn</a><a href="skills.html">Climbing styles</a><a
+            href="skills.html">Skills</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4><a href="safety.html">Mountain safety</a><a href="safety.html">Expeditions</a><a
+            href="gallery.html">Gallery</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <p>Have a question about mountaineering or planning an adventure?</p>
+          <p class="footer-email-row"><strong>Email:</strong> <a class="footer-email"
+              href="mailto:ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com">ammad.1735991@gmail.com
+              muhammadhusnain1736227@gmail.com</a></p><a class="footer-cta" href="planner.html">Plan your trip ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Alpine Ascents · Educational website project</span><span>Explore
+          responsibly · Leave No Trace</span></div>
+    </div>
+  </footer>
+  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+  <div aria-live="polite" class="ticker">
+    <div aria-label="Live information ticker" class="ticker-track">
+      <div class="ticker-content">
+        <span>▲ ALPINE ASCENTS</span><a href="skills.html">MOUNTAINEERING HISTORY</a><a href="skills.html">CLIMBING
+          STYLES</a><a href="skills.html">TECHNIQUES</a><a href="safety.html">MOUNTAIN SAFETY</a><a
+          href="safety.html">EXPEDITIONS</a><a href="gallery.html">GALLERY</a><a href="planner.html">TRIP PLANNER</a>
+        <span aria-hidden="true">▲ ALPINE ASCENTS</span><a aria-hidden="true" href="skills.html">MOUNTAINEERING
+          HISTORY</a><a aria-hidden="true" href="skills.html">CLIMBING STYLES</a><a aria-hidden="true"
+          href="skills.html">TECHNIQUES</a><a aria-hidden="true" href="safety.html">MOUNTAIN SAFETY</a><a
+          aria-hidden="true" href="safety.html">EXPEDITIONS</a><a aria-hidden="true" href="gallery.html">GALLERY</a><a
+          aria-hidden="true" href="planner.html">TRIP PLANNER</a>
+      </div>
+    </div>
+  </div>
+  <div aria-labelledby="cardDetailTitle" aria-modal="true" class="card-detail-modal" id="cardDetailModal" role="dialog">
+    <div class="card-detail-panel"><button aria-label="Back to page" class="card-detail-close" id="cardDetailClose"
+        type="button">← Back</button>
+      <p class="eyebrow">ALPINE ASCENTS FIELD GUIDE</p>
+      <h2 id="cardDetailTitle"></h2>
+      <div id="cardDetailText" class="card-detail-content"></div>
+    </div>
+  </div>
+  <div aria-label="Gallery image preview" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+    <button aria-label="Close image" id="galleryClose" type="button">×</button><button aria-label="Previous image"
+      class="gallery-prev" id="galleryPrev" type="button">‹</button>
+    <figure><img alt="" id="lightboxImage" src="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure><button aria-label="Next image" class="gallery-next" id="galleryNext" type="button">›</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

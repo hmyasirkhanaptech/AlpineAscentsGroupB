@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Explore mountaineering history, climbing styles, techniques, expeditions and mountain safety with Alpine Ascents."
+    name="description" />
+  <title>Alpine Ascents | Safety</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    main section[id] {
+      scroll-margin-top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      main section[id] {
+        scroll-margin-top: 82px;
+      }
+    }
+
+    .safety-card {
+      height: 100%;
+    }
+
+    .safety-card p {
+      line-height: 1.75;
+    }
+  </style>
+  <style>
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px 3px;
+      background: var(--forest);
+      color: var(--lime);
+      padding: 5px
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .brand {
+      gap: 10px
+    }
+
+    .site-header .navbar {
+      gap: 10px
+    }
+
+    .navbar-nav {
+      gap: 4px
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 11px !important
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #73952e
+    }
+
+    .nav-plan {
+      background: var(--lime) !important;
+      color: var(--forest) !important;
+      border-radius: 30px;
+      padding-inline: 14px !important;
+      font-weight: 800 !important
+    }
+
+    .adventure-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gallery-item img {
+      cursor: zoom-in
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(7, 16, 13, .92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw
+    }
+
+    .gallery-lightbox.active {
+      display: flex
+    }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      background: #e8efdd;
+      color: #153e2b;
+      cursor: pointer
+    }
+
+    .gallery-lightbox figcaption {
+      color: white;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .gallery-item span {
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+  <div class="topline">ALPINE ASCENTS · MOUNTAIN ADVENTURES AROUND THE WORLD</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-xl container">
+      <a aria-label="Alpine Ascents home" class="brand" href="index.html"><span aria-hidden="true"
+          class="brand-mark"><svg aria-label="Mountain logo" role="img" viewbox="0 0 48 48">
+            <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+              stroke-width="3.2"></path>
+            <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb" stroke="none"></path>
+            <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+          </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+      <div class="visitor-box"><span aria-hidden="true" class="visitor-logo">▲</span><span
+          class="visitor-dot"></span><span>VISITS</span><strong id="visitorCount">1</strong></div>
+      <button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse"
+        type="button"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a class="nav-link"
+            href="history.html">History</a><a class="nav-link" href="styles.html">Climbing Styles</a><a class="nav-link"
+            href="skills.html">Skills</a><a aria-current="page" class="nav-link" href="safety.html">Safety</a><a
+            class="nav-link" href="expeditions.html">Expeditions</a><a class="nav-link"
+            href="gallery.html">Gallery</a><a class="nav-link nav-plan" href="planner.html">Plan an Adventure</a></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="safety-section" id="safety">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PREPARE BEFORE YOU GO</p>
+            <h2>Mountain safety &amp; <em>sheltering.</em></h2>
+          </div>
+          <p>Conditions can change quickly in the mountains. Preparation and conservative decisions help reduce risk.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="safety-card"><span class="safety-icon">⌂</span>
+              <h3>Shelter &amp; campsite awareness</h3>
+              <p>Choose suitable campsites away from exposed ridges, drainage channels, unstable slopes, rockfall areas,
+                and known avalanche terrain. Match shelter to expected conditions.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="safety-card"><span class="safety-icon">☁</span>
+              <h3>Weather &amp; visibility</h3>
+              <p>Review official forecasts and local mountain reports. Watch for changing wind, storms, temperature,
+                snowfall, and poor visibility, and adjust plans early.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="safety-card"><span class="safety-icon">＋</span>
+              <h3>Mountain hazards</h3>
+              <p>Learn to identify rockfall, avalanches, crevasses, loose ground, river crossings, and changing
+                conditions. Get route-specific training before technical terrain.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="safety-card"><span class="safety-icon">✚</span>
+              <h3>First aid &amp; emergency response</h3>
+              <p>Carry a suitable first-aid kit and understand its limits. Make an emergency communication plan,
+                identify local rescue contacts, and know when professional help is needed.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="safety-card"><span class="safety-icon">◈</span>
+              <h3>Altitude, hydration &amp; energy</h3>
+              <p>Allow time for acclimatization. Plan food and water breaks, monitor the group, and seek qualified help
+                if altitude-related illness is suspected.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="safety-card"><span class="safety-icon">◎</span>
+              <h3>Equipment &amp; group checks</h3>
+              <p>Check that equipment is appropriate, fitted, in good condition, and understood by its users. Review
+                group experience, pace, roles, and communication.</p>
+            </div>
+          </div>
+        </div>
+        <div class="guidelines">
+          <div>
+            <p class="eyebrow light">GENERAL GUIDELINES</p>
+            <h3>Respect the mountain.<br />Return safely.</h3>
+          </div>
+          <ul>
+            <li>Plan your route and share your itinerary with a trusted person.</li>
+            <li>Check weather, local conditions, and current hazard bulletins.</li>
+            <li>Carry suitable clothing, navigation tools, food, water, and emergency equipment.</li>
+            <li>Travel within your training and the ability of your team.</li>
+            <li>Set a turnaround time and be willing to retreat.</li>
+            <li>Follow local regulations and Leave No Trace principles.</li>
+            <li>Confirm permits, access restrictions, transport, and reliable local advice.</li>
+            <li>Agree on emergency contacts, check-in times, and evacuation options.</li>
+            <li>Inspect essential equipment and understand its limitations.</li>
+            <li>Never let summit goals override changing conditions or group wellbeing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="deep-dive-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A SAFER MOUNTAIN DAY</p>
+            <h2>Preparation is your first <em>safety system.</em></h2>
+          </div>
+          <p>There is no risk-free mountain environment. Use qualified instruction, official local information, and
+            conservative decisions appropriate to the route.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">01 / BEFORE DEPARTURE</span>
+            <h3>Share a trip plan</h3>
+            <p>Tell a trusted person where you are going, who is with you, the expected return time, and what to do if
+              you do not check in. Know local emergency numbers and rescue procedures.</p>
+            <ul>
+              <li>Leave route and contact details with someone reliable.</li>
+              <li>Confirm permits, access, closures, and local requirements.</li>
+              <li>Have a realistic alternative or cancellation plan.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">02 / CONDITIONS</span>
+            <h3>Weather and terrain</h3>
+            <p>Check official forecasts and recent local reports. Conditions may vary with altitude, aspect, exposure,
+              and time of day. Avoid committing to terrain when the forecast or observations exceed your group's
+              experience.</p>
+            <ul>
+              <li>Watch for changing wind, storms, and visibility.</li>
+              <li>Understand seasonal hazards for the route.</li>
+              <li>Turn back or change plans when conditions deteriorate.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">03 / HEALTH</span>
+            <h3>Altitude and wellbeing</h3>
+            <p>High altitude affects people differently. Learn about altitude illness from a qualified medical or
+              mountain professional, allow suitable acclimatization, and take symptoms seriously.</p>
+            <ul>
+              <li>Do not rush an acclimatization schedule.</li>
+              <li>Monitor the whole group, not only yourself.</li>
+              <li>Seek prompt professional help if illness is suspected.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">04 / EQUIPMENT</span>
+            <h3>Clothing and essentials</h3>
+            <p>Choose layers and equipment for the expected conditions and route. Carry suitable navigation, lighting,
+              food, water, emergency communication, and first-aid supplies for the outing.</p>
+            <ul>
+              <li>Inspect equipment before every trip.</li>
+              <li>Keep essential items accessible and protected.</li>
+              <li>Understand the limits of electronic devices and batteries.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">05 / TEAM</span>
+            <h3>Group management</h3>
+            <p>Agree on pace, roles, regrouping points, and decision-making before starting. The plan should account for
+              the least experienced member and allow anyone to raise a concern.</p>
+            <ul>
+              <li>Use clear check-ins and simple communication.</li>
+              <li>Do not leave a group member alone.</li>
+              <li>Respect a decision to stop or turn around.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">06 / ENVIRONMENT</span>
+            <h3>Camp and environmental care</h3>
+            <p>Use established campsites where available and follow local rules for waste, water, fires, and wildlife.
+              Avoid fragile vegetation and sensitive habitats.</p>
+            <ul>
+              <li>Stay away from unstable slopes and drainage channels.</li>
+              <li>Pack out all rubbish and leftover food.</li>
+              <li>Respect local communities, guides, and cultural sites.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="callout-band">
+      <div class="container callout-inner">
+        <div>
+          <p class="eyebrow light">REMEMBER</p>
+          <h2>The mountain will be there <em>another day.</em></h2>
+          <p>Turning around is a sound decision whenever conditions, time, or group wellbeing make continuing
+            inappropriate.</p>
+        </div><a class="btn btn-lime" href="planner.html">Prepare a trip plan →</a>
+      </div>
+    </section>
+    <section class="deep-dive-section extra-reading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAFETY IS A SHARED RESPONSIBILITY</p>
+            <h2>Recognize when a plan <em>needs to change.</em></h2>
+          </div>
+          <p>Conditions, timing, and group wellbeing can change during an outing. A safe plan includes the freedom to
+            stop, wait, choose another route, or return.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">TIME MANAGEMENT</span>
+            <h3>Set realistic limits</h3>
+            <p>Estimate the full outing, including breaks, route-finding, and the return journey. Agree on a turnaround
+              time before starting. If the group is behind schedule, reassess early rather than relying on everything
+              going perfectly later.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">GROUP WELLBEING</span>
+            <h3>Notice changes in the team</h3>
+            <p>Check in regularly about energy, comfort, hydration, and confidence. A person may hesitate to speak up
+              when others are eager to continue. Make it normal for anyone to request a pause or a change of plan.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">EMERGENCY READINESS</span>
+            <h3>Know the local response system</h3>
+            <p>Before travelling, identify the appropriate local emergency contact, rescue organization, and
+              communication options. Learn what information responders may need, such as your location, group size, and
+              a clear description of the situation.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">AFTER AN INCIDENT</span>
+            <h3>Follow qualified advice</h3>
+            <p>In an emergency, contact local emergency services or mountain rescue and follow their instructions. Do
+              not put additional people at risk by attempting actions beyond your training. Once safe, review the event
+              with qualified support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-main row gy-4">
+        <div class="col-lg-5"><a class="brand footer-brand" href="index.html"><span aria-hidden="true"
+              class="brand-mark"><svg viewbox="0 0 48 48">
+                <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+                  stroke-width="3.2"></path>
+                <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb"></path>
+                <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+              </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+          <p>Unparalleled mountain adventures through preparation, experience, and respect for the mountains.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Discover</h4><a href="skills.html">Learn</a><a href="skills.html">Climbing styles</a><a
+            href="skills.html">Skills</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4><a href="safety.html">Mountain safety</a><a href="safety.html">Expeditions</a><a
+            href="gallery.html">Gallery</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <p>Have a question about mountaineering or planning an adventure?</p>
+          <p class="footer-email-row"><strong>Email:</strong> <a class="footer-email"
+              href="mailto:ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com">ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com</a></p><a class="footer-cta"
+            href="planner.html">Plan your trip ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Alpine Ascents · Educational website project</span><span>Explore
+          responsibly · Leave No Trace</span></div>
+    </div>
+  </footer>
+  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+  <div aria-live="polite" class="ticker">
+    <div aria-label="Live information ticker" class="ticker-track">
+      <div class="ticker-content">
+        <span>▲ ALPINE ASCENTS</span><a href="skills.html">MOUNTAINEERING HISTORY</a><a href="skills.html">CLIMBING
+          STYLES</a><a href="skills.html">TECHNIQUES</a><a href="safety.html">MOUNTAIN SAFETY</a><a
+          href="safety.html">EXPEDITIONS</a><a href="gallery.html">GALLERY</a><a href="planner.html">TRIP PLANNER</a>
+        <span aria-hidden="true">▲ ALPINE ASCENTS</span><a aria-hidden="true" href="skills.html">MOUNTAINEERING
+          HISTORY</a><a aria-hidden="true" href="skills.html">CLIMBING STYLES</a><a aria-hidden="true"
+          href="skills.html">TECHNIQUES</a><a aria-hidden="true" href="safety.html">MOUNTAIN SAFETY</a><a
+          aria-hidden="true" href="safety.html">EXPEDITIONS</a><a aria-hidden="true" href="gallery.html">GALLERY</a><a
+          aria-hidden="true" href="planner.html">TRIP PLANNER</a>
+      </div>
+    </div>
+  </div>
+  <div aria-labelledby="cardDetailTitle" aria-modal="true" class="card-detail-modal" id="cardDetailModal" role="dialog">
+    <div class="card-detail-panel"><button aria-label="Back to page" class="card-detail-close" id="cardDetailClose"
+        type="button">← Back</button>
+      <p class="eyebrow">ALPINE ASCENTS FIELD GUIDE</p>
+      <h2 id="cardDetailTitle"></h2>
+      <div id="cardDetailText" class="card-detail-content"></div>
+    </div>
+  </div>
+  <div aria-label="Gallery image preview" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+    <button aria-label="Close image" id="galleryClose" type="button">×</button><button aria-label="Previous image"
+      class="gallery-prev" id="galleryPrev" type="button">‹</button>
+    <figure><img alt="" id="lightboxImage" src="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure><button aria-label="Next image" class="gallery-next" id="galleryNext" type="button">›</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

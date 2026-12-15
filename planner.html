@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Explore mountaineering history, climbing styles, techniques, expeditions and mountain safety with Alpine Ascents."
+    name="description" />
+  <title>Alpine Ascents | Adventure Planner</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    main section[id] {
+      scroll-margin-top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      main section[id] {
+        scroll-margin-top: 82px;
+      }
+    }
+
+    .safety-card {
+      height: 100%;
+    }
+
+    .safety-card p {
+      line-height: 1.75;
+    }
+  </style>
+  <style>
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px 3px;
+      background: var(--forest);
+      color: var(--lime);
+      padding: 5px
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .brand {
+      gap: 10px
+    }
+
+    .site-header .navbar {
+      gap: 10px
+    }
+
+    .navbar-nav {
+      gap: 4px
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 11px !important
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #73952e
+    }
+
+    .nav-plan {
+      background: var(--lime) !important;
+      color: var(--forest) !important;
+      border-radius: 30px;
+      padding-inline: 14px !important;
+      font-weight: 800 !important
+    }
+
+    .adventure-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gallery-item img {
+      cursor: zoom-in
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(7, 16, 13, .92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw
+    }
+
+    .gallery-lightbox.active {
+      display: flex
+    }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      background: #e8efdd;
+      color: #153e2b;
+      cursor: pointer
+    }
+
+    .gallery-lightbox figcaption {
+      color: white;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .gallery-item span {
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+  <div class="topline">ALPINE ASCENTS · MOUNTAIN ADVENTURES AROUND THE WORLD</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-xl container">
+      <a aria-label="Alpine Ascents home" class="brand" href="index.html"><span aria-hidden="true"
+          class="brand-mark"><svg aria-label="Mountain logo" role="img" viewbox="0 0 48 48">
+            <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+              stroke-width="3.2"></path>
+            <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb" stroke="none"></path>
+            <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+          </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+      <div class="visitor-box"><span aria-hidden="true" class="visitor-logo">▲</span><span
+          class="visitor-dot"></span><span>VISITS</span><strong id="visitorCount">1</strong></div>
+      <button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse"
+        type="button"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a class="nav-link"
+            href="history.html">History</a><a class="nav-link" href="styles.html">Climbing Styles</a><a class="nav-link"
+            href="skills.html">Skills</a><a class="nav-link" href="safety.html">Safety</a><a class="nav-link"
+            href="expeditions.html">Expeditions</a><a class="nav-link" href="gallery.html">Gallery</a><a
+            aria-current="page" class="nav-link nav-plan" href="planner.html">Plan an Adventure</a></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="planner-section" id="planner">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FROM IDEA TO TRAILHEAD</p>
+            <h2>Build your <em>adventure plan.</em></h2>
+          </div>
+          <p>Keep the essentials in one place. Your draft is saved in this browser, so a refresh will not erase your
+            itinerary.</p>
+        </div>
+        <div class="planner-layout">
+          <form class="planner-form" id="adventureForm">
+            <div class="planner-form-head"><span>YOUR TRIP BRIEF</span><small>Autosaves on this device</small></div>
+            <label>Adventure name<input id="tripName" placeholder="e.g. Nanga Parbat base camp trek" /></label>
+            <div class="planner-two"><label>Start date<input id="tripDate" type="date" /></label><label>Group size<input
+                  id="groupSize" max="30" min="1" type="number" value="2" /></label></div>
+            <div class="planner-two"><label>Experience level<select id="experience">
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                  <option>Expert</option>
+                </select></label><label>Trip style<select id="tripStyle">
+                  <option>Trekking</option>
+                  <option>Alpine climbing</option>
+                  <option>Rock climbing</option>
+                  <option>Expedition</option>
+                  <option>Camping</option>
+                </select></label></div><label>Destination / meeting point<input id="tripDestination"
+                placeholder="Search and save a point on the map" /></label><label>Route notes &amp; daily
+              itinerary<textarea id="tripNotes" placeholder="Day 1: approach and check equipment…
+Day 2: start early, monitor weather…" rows="5"></textarea></label><label>Estimated budget per person<input
+                id="tripBudget" min="0" placeholder="Amount in your currency" type="number" /></label>
+            <div class="planner-actions"><button type="submit">Save adventure plan</button><button class="map-secondary"
+                id="clearPlan" type="button">Clear draft</button></div>
+            <p aria-live="polite" class="plan-status" id="planStatus">Your plan is stored locally in this browser.</p>
+          </form>
+          <aside class="expert-panel"><span class="card-number">FIELD NOTES / EXPERT CHECKLIST</span>
+            <h3>Before you leave</h3>
+            <ul>
+              <li><b>Route research</b><span>Confirm trailhead, distance, elevation gain, terrain, escape routes and
+                  current access rules.</span></li>
+              <li><b>Weather window</b><span>Check official forecasts and mountain-specific hazards; define a turnaround
+                  time.</span></li>
+              <li><b>Acclimatization</b><span>For altitude trips, plan gradual ascent and rest days; know symptoms that
+                  require descent.</span></li>
+              <li><b>Equipment</b><span>Match footwear, layers, navigation, shelter, food, water and emergency kit to
+                  the route.</span></li>
+              <li><b>Team &amp; emergency plan</b><span>Share your itinerary, check-in schedule, emergency contacts and
+                  evacuation options.</span></li>
+            </ul>
+            <p>These are general planning prompts, not a substitute for a qualified guide, technical training or local
+              conditions reports.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="planner-guide-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE THE PLAN REALISTIC</p>
+            <h2>Think through the <em>whole journey.</em></h2>
+          </div>
+          <p>Your saved form is a personal draft on this device. It does not book a guide, obtain a permit, contact
+            emergency services, or confirm current conditions.</p>
+        </div>
+        <div class="planner-guide-grid">
+          <article><b>01</b>
+            <h3>Choose a suitable objective</h3>
+            <p>Consider season, route length, elevation, access, and the experience required. Start with an objective
+              that matches the group's current abilities.</p>
+          </article>
+          <article><b>02</b>
+            <h3>Research local requirements</h3>
+            <p>Check official permits, park rules, transport, accommodation, hut reservations, and any current access
+              restrictions.</p>
+          </article>
+          <article><b>03</b>
+            <h3>Build a flexible schedule</h3>
+            <p>Allow time for travel, rest, weather delays, and acclimatization where relevant. Avoid a schedule that
+              depends on perfect conditions.</p>
+          </article>
+          <article><b>04</b>
+            <h3>Agree on contingencies</h3>
+            <p>Identify alternatives, communication arrangements, emergency contacts, and conditions that mean changing
+              or cancelling the plan.</p>
+          </article>
+        </div>
+        <div class="planner-note"><strong>Planning reminder</strong>
+          <p>For technical climbing or remote travel, work with qualified professionals and use current, route-specific
+            information. This educational planner is not a substitute for professional advice.</p>
+        </div>
+      </div>
+    </section>
+    <section class="deep-dive-section extra-reading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A COMPLETE PLANNING FRAMEWORK</p>
+            <h2>Questions to answer before <em>you travel.</em></h2>
+          </div>
+          <p>Use these prompts to organize your research. Confirm all details with current official sources and the
+            qualified people responsible for your trip.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">DESTINATION</span>
+            <h3>Where are you going?</h3>
+            <p>Write down the exact region and route, not only the nearest town or famous peak. Check the approach,
+              access points, seasonal closures, protected areas, and whether the route description is current.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">PEOPLE</span>
+            <h3>Who is in the group?</h3>
+            <p>Consider everyone's experience, comfort, health needs, and expectations. Agree on roles, communication,
+              pace, and how the group will make decisions if someone wants to stop or change the objective.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">PRACTICAL DETAILS</span>
+            <h3>What needs booking?</h3>
+            <p>Check transport, accommodation, local guides, permits, hut reservations, insurance requirements, and
+              cancellation policies. Keep copies of important confirmations and emergency contacts accessible.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">FINAL REVIEW</span>
+            <h3>What would make you cancel?</h3>
+            <p>Decide in advance which conditions, access issues, health concerns, or timing problems mean postponing or
+              choosing another plan. Clear limits reduce pressure to continue when circumstances change.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-main row gy-4">
+        <div class="col-lg-5"><a class="brand footer-brand" href="index.html"><span aria-hidden="true"
+              class="brand-mark"><svg viewbox="0 0 48 48">
+                <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+                  stroke-width="3.2"></path>
+                <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb"></path>
+                <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+              </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+          <p>Unparalleled mountain adventures through preparation, experience, and respect for the mountains.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Discover</h4><a href="skills.html">Learn</a><a href="skills.html">Climbing styles</a><a
+            href="skills.html">Skills</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4><a href="safety.html">Mountain safety</a><a href="safety.html">Expeditions</a><a
+            href="gallery.html">Gallery</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <p>Have a question about mountaineering or planning an adventure?</p>
+          <p class="footer-email-row"><strong>Email:</strong> <a class="footer-email"
+              href="mailto:ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com">ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com</a></p><a class="footer-cta"
+            href="planner.html">Plan your trip ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Alpine Ascents · Educational website project</span><span>Explore
+          responsibly · Leave No Trace</span></div>
+    </div>
+  </footer>
+  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+  <div aria-live="polite" class="ticker">
+    <div aria-label="Live information ticker" class="ticker-track">
+      <div class="ticker-content">
+        <span>▲ ALPINE ASCENTS</span><a href="skills.html">MOUNTAINEERING HISTORY</a><a href="skills.html">CLIMBING
+          STYLES</a><a href="skills.html">TECHNIQUES</a><a href="safety.html">MOUNTAIN SAFETY</a><a
+          href="safety.html">EXPEDITIONS</a><a href="gallery.html">GALLERY</a><a href="planner.html">TRIP PLANNER</a>
+        <span aria-hidden="true">▲ ALPINE ASCENTS</span><a aria-hidden="true" href="skills.html">MOUNTAINEERING
+          HISTORY</a><a aria-hidden="true" href="skills.html">CLIMBING STYLES</a><a aria-hidden="true"
+          href="skills.html">TECHNIQUES</a><a aria-hidden="true" href="safety.html">MOUNTAIN SAFETY</a><a
+          aria-hidden="true" href="safety.html">EXPEDITIONS</a><a aria-hidden="true" href="gallery.html">GALLERY</a><a
+          aria-hidden="true" href="planner.html">TRIP PLANNER</a>
+      </div>
+    </div>
+  </div>
+  <div aria-labelledby="cardDetailTitle" aria-modal="true" class="card-detail-modal" id="cardDetailModal" role="dialog">
+    <div class="card-detail-panel"><button aria-label="Back to page" class="card-detail-close" id="cardDetailClose"
+        type="button">← Back</button>
+      <p class="eyebrow">ALPINE ASCENTS FIELD GUIDE</p>
+      <h2 id="cardDetailTitle"></h2>
+      <div id="cardDetailText" class="card-detail-content"></div>
+    </div>
+  </div>
+  <div aria-label="Gallery image preview" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+    <button aria-label="Close image" id="galleryClose" type="button">×</button><button aria-label="Previous image"
+      class="gallery-prev" id="galleryPrev" type="button">‹</button>
+    <figure><img alt="" id="lightboxImage" src="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure><button aria-label="Next image" class="gallery-next" id="galleryNext" type="button">›</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

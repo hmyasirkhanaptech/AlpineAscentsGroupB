@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta
+    content="Explore mountaineering history, climbing styles, techniques, expeditions and mountain safety with Alpine Ascents."
+    name="description" />
+  <title>Alpine Ascents | Mountain Skills</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    main section[id] {
+      scroll-margin-top: 105px;
+    }
+
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      main section[id] {
+        scroll-margin-top: 82px;
+      }
+    }
+
+    .safety-card {
+      height: 100%;
+    }
+
+    .safety-card p {
+      line-height: 1.75;
+    }
+  </style>
+  <style>
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px 3px;
+      background: var(--forest);
+      color: var(--lime);
+      padding: 5px
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .brand {
+      gap: 10px
+    }
+
+    .site-header .navbar {
+      gap: 10px
+    }
+
+    .navbar-nav {
+      gap: 4px
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 11px !important
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #73952e
+    }
+
+    .nav-plan {
+      background: var(--lime) !important;
+      color: var(--forest) !important;
+      border-radius: 30px;
+      padding-inline: 14px !important;
+      font-weight: 800 !important
+    }
+
+    .adventure-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .gallery-item img {
+      cursor: zoom-in
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(7, 16, 13, .92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw
+    }
+
+    .gallery-lightbox.active {
+      display: flex
+    }
+
+    .gallery-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      background: #e8efdd;
+      color: #153e2b;
+      cursor: pointer
+    }
+
+    .gallery-lightbox figcaption {
+      color: white;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .gallery-item span {
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+  <div class="topline">ALPINE ASCENTS · MOUNTAIN ADVENTURES AROUND THE WORLD</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-xl container">
+      <a aria-label="Alpine Ascents home" class="brand" href="index.html"><span aria-hidden="true"
+          class="brand-mark"><svg aria-label="Mountain logo" role="img" viewbox="0 0 48 48">
+            <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+              stroke-width="3.2"></path>
+            <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb" stroke="none"></path>
+            <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+          </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+      <div class="visitor-box"><span aria-hidden="true" class="visitor-logo">▲</span><span
+          class="visitor-dot"></span><span>VISITS</span><strong id="visitorCount">1</strong></div>
+      <button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse"
+        type="button"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a class="nav-link"
+            href="history.html">History</a><a class="nav-link" href="styles.html">Climbing Styles</a><a
+            aria-current="page" class="nav-link" href="skills.html">Skills</a><a class="nav-link"
+            href="safety.html">Safety</a><a class="nav-link" href="expeditions.html">Expeditions</a><a class="nav-link"
+            href="gallery.html">Gallery</a><a class="nav-link nav-plan" href="planner.html">Plan an Adventure</a></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="technique-section" id="techniques">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6">
+            <div class="technique-photo"></div>
+          </div>
+          <div class="col-lg-6 technique-copy">
+            <p class="eyebrow light">BUILD YOUR MOUNTAIN SKILLS</p>
+            <h2>Good technique.<br /><em>Better decisions.</em></h2>
+            <p>Mountaineering requires preparation, sound judgment, and practice. Core skills vary by route and
+              conditions; learn them from qualified instructors before attempting demanding terrain.</p>
+            <div class="skill-list">
+              <div><span>01</span><strong>Footwork &amp; movement efficiency</strong><small>Maintain balance, conserve
+                  energy, read terrain, and practise movement skills on suitable ground.</small></div>
+              <div><span>02</span><strong>Rope systems &amp; climbing protection</strong><small>Learn equipment checks,
+                  system selection, and partner procedures from a qualified climbing instructor.</small></div>
+              <div><span>03</span><strong>Navigation &amp; route finding</strong><small>Combine map reading, compass
+                  skills, GPS awareness, terrain features, and reliable local information.</small></div>
+              <div><span>04</span><strong>Weather interpretation</strong><small>Understand forecasts, wind chill,
+                  visibility, precipitation, and mountain weather warnings.</small></div>
+              <div><span>05</span><strong>Altitude awareness &amp; acclimatization</strong><small>Plan gradual ascent
+                  and follow qualified guide or medical advice on high-altitude trips.</small></div>
+              <div><span>06</span><strong>Equipment knowledge</strong><small>Understand the purpose, fit, condition,
+                  limitations, and care of protective equipment.</small></div>
+              <div><span>07</span><strong>Teamwork &amp; communication</strong><small>Agree on roles, check-ins, group
+                  pace, and shared decisions before departure.</small></div>
+              <div><span>08</span><strong>Risk assessment &amp; decision-making</strong><small>Review hazards, changing
+                  conditions, escape options, and turnaround criteria.</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="deep-dive-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE MOUNTAINEER'S TOOLKIT</p>
+            <h2>Skills that support <em>good decisions.</em></h2>
+          </div>
+          <p>Strong mountain judgment is built gradually through instruction, practice in controlled settings, and
+            experience with qualified leaders.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">01 / PREPARATION</span>
+            <h3>Physical preparation</h3>
+            <p>Build general fitness gradually with activities suited to your current ability. Mountain days can involve
+              long periods of walking, uneven surfaces, changing weather, and carrying a pack.</p>
+            <ul>
+              <li>Increase activity gradually and allow recovery.</li>
+              <li>Practice walking on terrain similar to your planned route.</li>
+              <li>Ask a qualified coach or health professional for individual guidance when needed.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">02 / NAVIGATION</span>
+            <h3>Route awareness</h3>
+            <p>Understand the route description, distance, elevation profile, expected duration, escape options, and
+              local access rules before setting out. Carry suitable navigation tools and know their limitations.</p>
+            <ul>
+              <li>Review maps and official route information.</li>
+              <li>Keep the group informed about route decisions.</li>
+              <li>Do not rely on a single device or signal connection.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">03 / WEATHER</span>
+            <h3>Weather interpretation</h3>
+            <p>Mountain weather can differ from forecasts for nearby towns. Wind, precipitation, temperature, cloud, and
+              visibility all affect the suitability of a route.</p>
+            <ul>
+              <li>Check authoritative forecasts and local updates.</li>
+              <li>Agree on conditions that mean turning back.</li>
+              <li>Be ready to change or cancel plans.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">04 / TEAMWORK</span>
+            <h3>Communication &amp; pacing</h3>
+            <p>A team should agree on roles, pace, meeting points, check-ins, and how decisions will be made. Clear
+              communication helps prevent small uncertainties from becoming larger problems.</p>
+            <ul>
+              <li>Discuss the plan before leaving.</li>
+              <li>Keep the group together at agreed checkpoints.</li>
+              <li>Make space for every member to raise concerns.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">05 / EQUIPMENT</span>
+            <h3>Equipment knowledge</h3>
+            <p>Clothing and equipment should match the environment, season, route, and the user's training. Learn how to
+              inspect and use technical equipment from a qualified instructor.</p>
+            <ul>
+              <li>Check fit, condition, and compatibility.</li>
+              <li>Know how to use every item you carry.</li>
+              <li>Do not experiment with unfamiliar technical systems in the field.</li>
+            </ul>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">06 / JUDGMENT</span>
+            <h3>Decision-making</h3>
+            <p>Good climbers are willing to pause, change objectives, or turn around. A summit is optional; returning
+              safely is part of the plan.</p>
+            <ul>
+              <li>Set a realistic turnaround time.</li>
+              <li>Review changing conditions and group wellbeing.</li>
+              <li>Choose the conservative option when uncertainty rises.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="skills-check-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BEFORE YOUR NEXT OUTING</p>
+            <h2>A simple preparation <em>review.</em></h2>
+          </div>
+          <p>Use this as a conversation starter with your group or instructor. It is not a substitute for a
+            route-specific checklist.</p>
+        </div>
+        <div class="check-grid">
+          <div class="check-item"><b>01</b>
+            <div>
+              <h3>Know the objective</h3>
+              <p>Route, distance, elevation, expected time, access rules, and alternatives.</p>
+            </div>
+          </div>
+          <div class="check-item"><b>02</b>
+            <div>
+              <h3>Know the conditions</h3>
+              <p>Forecast, recent reports, seasonal hazards, and a clear cancellation plan.</p>
+            </div>
+          </div>
+          <div class="check-item"><b>03</b>
+            <div>
+              <h3>Know your group</h3>
+              <p>Experience, health considerations, roles, communication, and pace.</p>
+            </div>
+          </div>
+          <div class="check-item"><b>04</b>
+            <div>
+              <h3>Know your limits</h3>
+              <p>Training, equipment familiarity, turnaround time, and when to seek help.</p>
+            </div>
+          </div>
+        </div><a class="btn btn-lime section-cta" href="safety.html">Continue to mountain safety →</a>
+      </div>
+    </section>
+    <section class="deep-dive-section extra-reading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LEARN, PRACTICE, REVIEW</p>
+            <h2>Turn knowledge into <em>good habits.</em></h2>
+          </div>
+          <p>Skills become useful when they are practiced in suitable conditions and reviewed honestly. A course with a
+            qualified instructor is the best way to learn technical systems.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-kicker">NAVIGATION HABITS</span>
+            <h3>Understand the route before starting</h3>
+            <p>Read the route description and map together. Identify major landmarks, junctions, estimated travel times,
+              and alternatives. Discuss how the group will stay together and what to do if visibility or navigation
+              confidence decreases.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">COMMUNICATION HABITS</span>
+            <h3>Agree on simple messages</h3>
+            <p>Before setting out, agree on how the group will share concerns, pause, regroup, and make decisions. Clear
+              communication should be calm and respectful. Everyone should feel able to speak up without pressure.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">EQUIPMENT HABITS</span>
+            <h3>Check familiarity, not just quantity</h3>
+            <p>Carrying equipment is not the same as knowing how to use it. Learn the purpose, fit, inspection
+              requirements, and limitations of each item from a qualified person. Replace damaged or unsuitable
+              equipment before a trip.</p>
+          </article>
+          <article class="detail-card"><span class="detail-kicker">AFTER THE OUTING</span>
+            <h3>Review what you learned</h3>
+            <p>After a trip, discuss what worked, what was confusing, how conditions changed, and whether the plan
+              matched the group's experience. Record useful observations without presenting one day's conditions as a
+              guarantee for the next visit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-main row gy-4">
+        <div class="col-lg-5"><a class="brand footer-brand" href="index.html"><span aria-hidden="true"
+              class="brand-mark"><svg viewbox="0 0 48 48">
+                <path d="M5 37 18 13l7 12 5-8 13 20H5Z" fill="none" stroke="currentColor" stroke-linejoin="round"
+                  stroke-width="3.2"></path>
+                <path d="m14 21 4-8 7 12-4-3-3 4-4-5Z" fill="#dce8bb"></path>
+                <path d="M8 39h32" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+              </svg></span><span>ALPINE<small>ASCENTS INTERNATIONAL</small></span></a>
+          <p>Unparalleled mountain adventures through preparation, experience, and respect for the mountains.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Discover</h4><a href="skills.html">Learn</a><a href="skills.html">Climbing styles</a><a
+            href="skills.html">Skills</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4><a href="safety.html">Mountain safety</a><a href="safety.html">Expeditions</a><a
+            href="gallery.html">Gallery</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Get in touch</h4>
+          <p>Have a question about mountaineering or planning an adventure?</p>
+          <p class="footer-email-row"><strong>Email:</strong> <a class="footer-email"
+              href="mailto:ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com">ammad.1735991@gmail.com muhammadhusnain1736227@gmail.com</a></p><a class="footer-cta"
+            href="planner.html">Plan your trip ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Alpine Ascents · Educational website project</span><span>Explore
+          responsibly · Leave No Trace</span></div>
+    </div>
+  </footer>
+  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">↑</button>
+  <div aria-live="polite" class="ticker">
+    <div aria-label="Live information ticker" class="ticker-track">
+      <div class="ticker-content">
+        <span>▲ ALPINE ASCENTS</span><a href="skills.html">MOUNTAINEERING HISTORY</a><a href="skills.html">CLIMBING
+          STYLES</a><a href="skills.html">TECHNIQUES</a><a href="safety.html">MOUNTAIN SAFETY</a><a
+          href="safety.html">EXPEDITIONS</a><a href="gallery.html">GALLERY</a><a href="planner.html">TRIP PLANNER</a>
+        <span aria-hidden="true">▲ ALPINE ASCENTS</span><a aria-hidden="true" href="skills.html">MOUNTAINEERING
+          HISTORY</a><a aria-hidden="true" href="skills.html">CLIMBING STYLES</a><a aria-hidden="true"
+          href="skills.html">TECHNIQUES</a><a aria-hidden="true" href="safety.html">MOUNTAIN SAFETY</a><a
+          aria-hidden="true" href="safety.html">EXPEDITIONS</a><a aria-hidden="true" href="gallery.html">GALLERY</a><a
+          aria-hidden="true" href="planner.html">TRIP PLANNER</a>
+      </div>
+    </div>
+  </div>
+  <div aria-labelledby="cardDetailTitle" aria-modal="true" class="card-detail-modal" id="cardDetailModal" role="dialog">
+    <div class="card-detail-panel"><button aria-label="Back to page" class="card-detail-close" id="cardDetailClose"
+        type="button">← Back</button>
+      <p class="eyebrow">ALPINE ASCENTS FIELD GUIDE</p>
+      <h2 id="cardDetailTitle"></h2>
+      <div id="cardDetailText" class="card-detail-content"></div>
+    </div>
+  </div>
+  <div aria-label="Gallery image preview" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog">
+    <button aria-label="Close image" id="galleryClose" type="button">×</button><button aria-label="Previous image"
+      class="gallery-prev" id="galleryPrev" type="button">‹</button>
+    <figure><img alt="" id="lightboxImage" src="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure><button aria-label="Next image" class="gallery-next" id="galleryNext" type="button">›</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
